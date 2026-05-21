@@ -18,6 +18,7 @@ const ProjectCard = ({
           alt={title}
           width={500}
           height={500}
+          loading="lazy"
           className="rounded-t-xl object-cover"
         />
 
@@ -50,4 +51,4 @@ const ProjectCard = ({
   );
 };
 
-export default ProjectCard;
+export default React.memo(ProjectCard);

@@ -37,15 +37,15 @@ const [showAccessModal, setShowAccessModal] = useState(false);
             <p className="text-1xl text-gray-400 mb-2">{project.period}</p>
 
             <div className="text-base text-white mb-2 space-y-1">
-              {project.responsibility.map((item, index) => (
-                <p key={index}>{item}</p>
+              {project.responsibility.map((item) => (
+                <p key={item}>{item}</p>
               ))}
             </div>
 
             <div className="text-1xl text-gray-300 mb-2">
               <ul className="list-disc list-inside text-[#ADB7BE] space-y-0.5">
-                {project.content.map((tech, index) => (
-                  <li key={index}>{tech}</li>
+                {project.content.map((tech) => (
+                  <li key={tech}>{tech}</li>
                 ))}
               </ul>
             </div>

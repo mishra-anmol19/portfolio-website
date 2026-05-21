@@ -67,4 +67,4 @@ const AchievementsSection = () => {
   );
 };
 
-export default AchievementsSection;
+export default React.memo(AchievementsSection);

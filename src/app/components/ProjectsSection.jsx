@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import ProjectCard from "./ProjectCard";
 import ProjectTag from "./ProjectTag";
 import { motion, useInView } from "framer-motion";
@@ -31,8 +31,9 @@ const ProjectsSection = () => {
     fetchProjects();
   }, []);
 
-  const filteredProjects = projects.filter((project) =>
-    project.tag.includes(tag)
+  const filteredProjects = useMemo(
+    () => projects.filter((project) => project.tag.includes(tag)),
+    [projects, tag]
   );
 
   const cardVariants = {
@@ -66,14 +67,13 @@ const ProjectsSection = () => {
       <ul ref={ref} className="grid md:grid-cols-3 gap-8 md:gap-12">
         {filteredProjects.map((project, index) => (
           <motion.li
-            key={index}
+            key={project.id}
             variants={cardVariants}
             initial="initial"
             animate={isInView ? "animate" : "initial"}
             transition={{ duration: 0.3, delay: index * 0.4 }}
           >
             <ProjectCard
-              key={project.id}
               title={project.title}
               description={project.description}
               imgUrl={project.image}
